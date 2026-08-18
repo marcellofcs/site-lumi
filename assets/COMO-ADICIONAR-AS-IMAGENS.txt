@@ -1,0 +1,33 @@
+COMO ADICIONAR AS IMAGENS NA LANDING PAGE
+==========================================
+
+A página (index.html) procura por estes arquivos DENTRO desta pasta "assets".
+Salve as imagens com EXATAMENTE estes nomes:
+
+1) logo.png
+   -> A LOGO da Lumi Concept (letreiro dourado).
+   -> Usada no menu do topo e no rodapé.
+
+2) ambiente.png
+   -> Foto HORIZONTAL do ambiente (paisagem, ex: 1538x865).
+   -> Fundo do topo no DESKTOP e imagem da seção "Sobre".
+
+3) ambiente-mobile.jpg   (JA ADICIONADA - foto vertical do ambiente)
+   -> Foto VERTICAL / RETRATO do ambiente, só para CELULAR.
+   -> Vira o fundo do topo no celular, preenchendo a tela sem cortar as laterais.
+   -> Se este arquivo for removido, o celular usa a "ambiente.png" como reserva.
+   -> Para trocar depois: substitua mantendo o mesmo nome (ambiente-mobile.jpg).
+
+==========================================
+ATENCAO COM A EXTENSAO (isso deu erro antes):
+O Windows costuma ESCONDER a extensao dos arquivos. Se voce renomear para
+"ambiente-mobile.png" mas o arquivo original ja for .png, ele pode virar
+"ambiente-mobile.png.png" (com .png repetido) e a imagem NAO aparece.
+
+Como evitar:
+- No Explorer de Arquivos: aba "Exibir" > marque "Extensoes de nomes de arquivos".
+  Assim voce ve o nome completo e garante que termina em .png (uma vez so).
+- Se a sua foto for .jpg, pode salvar como "ambiente-mobile.jpg" e me avisar
+  que eu troco a referencia no codigo.
+
+Depois de salvar, abra o index.html no navegador (ou Ctrl+F5 se ja estiver aberto).

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumi Concept — Estética & Beleza | Ribeirão Preto</title>
+<meta name="description" content="Espaço de estética e beleza em Ribeirão Preto. Esmalteria, estética facial e corporal e cuidados com a autoestima em um ambiente acolhedor e sofisticado. Agende pelo WhatsApp." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Lumi Concept — Estética & Beleza" />
+<meta property="og:description" content="Sua melhor versão com sofisticação e excelência. Esmalteria, estética facial e corporal em Ribeirão Preto." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/ambiente.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ivory:        #FBF7F0;
+    --cream:        #F4ECDF;
+    --cream-deep:   #EBDFCC;
+    --gold:         #C6A15B;
+    --gold-deep:    #A9853F;
+    --gold-soft:    #DAC49A;
+    --ink:          #2A241C;
+    --ink-soft:     #6C6154;
+    --blush:        #E7CDBE;
+    --white:        #FFFFFF;
+    --shadow:       0 18px 50px -22px rgba(74,58,32,.35);
+    --shadow-sm:    0 10px 30px -18px rgba(74,58,32,.4);
+    --maxw:         1180px;
+    --serif:        'Cormorant Garamond', Georgia, serif;
+    --sans:         'Jost', 'Segoe UI', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.6;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+
+  h1,h2,h3{ font-family:var(--serif); font-weight:500; line-height:1.1; }
+  .eyebrow{
+    font-family:var(--sans); font-weight:400;
+    letter-spacing:.32em; text-transform:uppercase;
+    font-size:.72rem; color:var(--gold-deep);
+  }
+
+  /* ---- Layout helpers ---- */
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 clamp(20px,5vw,48px); }
+  section{ padding:clamp(64px,9vw,120px) 0; }
+
+  .divider{
+    display:flex; align-items:center; justify-content:center;
+    gap:16px; margin:0 auto;
+  }
+  .divider::before, .divider::after{
+    content:""; height:1px; width:min(90px,18vw);
+    background:linear-gradient(90deg,transparent,var(--gold-soft));
+  }
+  .divider::after{ background:linear-gradient(90deg,var(--gold-soft),transparent); }
+  .divider svg{ width:22px; height:22px; color:var(--gold); flex:none; }
+
+  /* ---- Buttons ---- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--sans); font-weight:400; font-size:.9rem;
+    letter-spacing:.04em; padding:15px 30px; border-radius:100px;
+    cursor:pointer; transition:.35s ease; border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .btn-gold{ background:var(--ink); color:var(--ivory); }
+  .btn-gold:hover{ background:var(--gold-deep); transform:translateY(-2px); box-shadow:var(--shadow-sm); }
+  .btn-ghost{ border-color:var(--gold); color:var(--gold-deep); background:transparent; }
+  .btn-ghost:hover{ background:var(--gold); color:var(--white); transform:translateY(-2px); }
+  .btn svg{ width:18px; height:18px; }
+
+  /* ---- Header ---- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    transition:.4s ease;
+    padding:18px 0;
+  }
+  header.scrolled{
+    background:rgba(251,247,240,.9);
+    backdrop-filter:blur(12px);
+    box-shadow:0 1px 0 rgba(198,161,91,.18);
+    padding:10px 0;
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .nav-logo{ display:flex; align-items:center; gap:12px; }
+  .nav-logo .wordmark{ font-family:var(--serif); color:var(--ink); line-height:1; display:inline-flex; align-items:baseline; gap:.42em; }
+  .nav-logo .wordmark em{ font-style:italic; font-weight:600; font-size:1.75rem; transition:.4s; }
+  .nav-logo .wordmark b{ font-weight:500; font-size:.72rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  header.scrolled .nav-logo .wordmark em{ font-size:1.55rem; }
+  .nav-links{ display:flex; gap:32px; align-items:center; }
+  .nav-links a:not(.btn){
+    font-size:.85rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink); font-weight:400; position:relative; padding:4px 0;
+  }
+  .nav-links a:not(.btn)::after{
+    content:""; position:absolute; left:0; bottom:-2px; height:1px; width:0;
+    background:var(--gold); transition:.3s;
+  }
+  .nav-links a:not(.btn):hover::after{ width:100%; }
+  .nav .btn{ padding:11px 22px; }
+  .menu-toggle{ display:none; background:none; border:none; cursor:pointer; color:var(--ink); }
+  .menu-toggle svg{ width:28px; height:28px; }
+
+  /* ---- Hero ---- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center;
+    padding-top:120px; padding-bottom:60px;
+    background:
+      linear-gradient(90deg, var(--ivory) 0%, rgba(251,247,240,.92) 34%, rgba(251,247,240,.55) 55%, rgba(251,247,240,.12) 100%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero .bgphoto{
+    position:absolute; inset:0; z-index:0;
+    background-image:url('assets/ambiente.png');
+    background-size:cover; background-position:center right;
+  }
+  .hero .bg-overlay{
+    position:absolute; inset:0; z-index:1;
+    background:linear-gradient(90deg, rgba(251,247,240,.78) 0%, rgba(251,247,240,.45) 30%, rgba(251,247,240,.12) 56%, rgba(251,247,240,0) 78%);
+  }
+  .hero .wrap{ position:relative; z-index:2; }
+  .hero-content{ max-width:600px; }
+  .hero .eyebrow{ margin-bottom:22px; display:inline-block; }
+  .hero h1{
+    font-size:clamp(2.8rem,6.4vw,4.7rem);
+    letter-spacing:-.01em; margin-bottom:22px;
+    text-shadow:0 2px 22px rgba(251,247,240,.85), 0 1px 4px rgba(251,247,240,.9);
+  }
+  .hero h1 em{ font-style:italic; color:var(--gold-deep); font-weight:400; }
+  .hero p.lead{
+    font-size:clamp(1.05rem,1.6vw,1.2rem); color:var(--ink-soft);
+    max-width:490px; margin-bottom:36px; font-weight:300;
+    text-shadow:0 1px 12px rgba(251,247,240,.95);
+  }
+  .hero-cta{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:38px; }
+  .rating{
+    display:flex; align-items:center; gap:14px;
+  }
+  .stars{ display:flex; gap:3px; color:var(--gold); }
+  .stars svg{ width:19px; height:19px; }
+  .rating .rtext{ font-size:.9rem; color:var(--ink-soft); }
+  .rating .rtext strong{ font-weight:500; color:var(--ink); }
+
+  /* ---- About ---- */
+  .about-grid{
+    display:grid; grid-template-columns:1.05fr 1fr;
+    gap:clamp(36px,6vw,80px); align-items:center;
+  }
+  .about-photo{ position:relative; }
+  .about-photo .frame{
+    border-radius:6px; overflow:hidden; box-shadow:var(--shadow);
+    aspect-ratio:1/1; background:var(--cream-deep);
+  }
+  .about-photo .frame img{ width:100%; height:100%; object-fit:cover; }
+  .about-photo::before{
+    content:""; position:absolute; inset:18px -18px -18px 18px;
+    border:1px solid var(--gold-soft); border-radius:6px; z-index:-1;
+  }
+  .about-text .eyebrow{ margin-bottom:18px; display:block; }
+  .about-text h2{ font-size:clamp(2rem,4vw,3rem); margin-bottom:24px; }
+  .about-text h2 em{ font-style:italic; color:var(--gold-deep); }
+  .about-text p{ color:var(--ink-soft); margin-bottom:18px; font-size:1.02rem; }
+  .about-text .btn{ margin-top:14px; }
+
+  /* ---- Services ---- */
+  .services{ background:var(--cream); }
+  .section-head{ text-align:center; max-width:620px; margin:0 auto 60px; }
+  .section-head .divider{ margin-bottom:22px; }
+  .section-head h2{ font-size:clamp(2.1rem,4.4vw,3.2rem); margin-bottom:16px; }
+  .section-head h2 em{ font-style:italic; color:var(--gold-deep); }
+  .section-head p{ color:var(--ink-soft); }
+  .cards{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .card{
+    background:var(--ivory); border-radius:8px; padding:44px 34px;
+    text-align:center; transition:.4s ease; border:1px solid rgba(198,161,91,.16);
+    position:relative; overflow:hidden;
+  }
+  .card::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+    background:linear-gradient(90deg,var(--gold-soft),var(--gold),var(--gold-soft));
+    transform:scaleX(0); transition:.4s ease; transform-origin:center;
+  }
+  .card:hover{ transform:translateY(-8px); box-shadow:var(--shadow); }
+  .card:hover::after{ transform:scaleX(1); }
+  .card .ic{
+    width:66px; height:66px; margin:0 auto 24px; border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--cream); color:var(--gold-deep);
+    border:1px solid var(--gold-soft);
+  }
+  .card .ic svg{ width:30px; height:30px; }
+  .card h3{ font-size:1.55rem; margin-bottom:12px; }
+  .card p{ color:var(--ink-soft); font-size:.96rem; }
+
+  /* ---- Differentials ---- */
+  .diff-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:20px;
+  }
+  .diff{ text-align:center; padding:20px 12px; }
+  .diff .ic{
+    width:54px; height:54px; margin:0 auto 18px; border-radius:50%;
+    display:grid; place-items:center; color:var(--gold-deep);
+    background:var(--cream); border:1px solid var(--gold-soft);
+  }
+  .diff .ic svg{ width:24px; height:24px; }
+  .diff h4{ font-family:var(--serif); font-size:1.25rem; font-weight:500; margin-bottom:6px; }
+  .diff p{ color:var(--ink-soft); font-size:.9rem; }
+
+  /* ---- Reviews ---- */
+  .reviews{ background:var(--cream); }
+  .review-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .review{
+    background:var(--ivory); border-radius:8px; padding:36px 32px;
+    border:1px solid rgba(198,161,91,.16); box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column;
+  }
+  .review .stars{ margin-bottom:16px; }
+  .review .quote{
+    font-family:var(--serif); font-size:1.28rem; font-style:italic;
+    color:var(--ink); line-height:1.45; margin-bottom:22px; flex:1;
+  }
+  .review .who{ display:flex; align-items:center; gap:12px; }
+  .review .avatar{
+    width:44px; height:44px; border-radius:50%; flex:none;
+    background:linear-gradient(135deg,var(--gold-soft),var(--blush));
+    color:var(--white); display:grid; place-items:center;
+    font-family:var(--serif); font-size:1.15rem; font-weight:600;
+  }
+  .review .who .name{ font-weight:500; font-size:.95rem; }
+  .review .who .src{ font-size:.8rem; color:var(--ink-soft); }
+  .reviews-cta{ text-align:center; margin-top:52px; }
+  .google-badge{
+    display:inline-flex; align-items:center; gap:16px;
+    background:var(--ivory); padding:18px 30px; border-radius:100px;
+    box-shadow:var(--shadow-sm); border:1px solid rgba(198,161,91,.2);
+  }
+  .google-badge .g{ font-family:var(--serif); font-size:1.7rem; font-weight:600; }
+  .google-badge .g b:nth-child(1){ color:#4285F4; }
+  .google-badge .num{ text-align:left; }
+  .google-badge .num strong{ display:block; font-size:1.15rem; font-weight:500; }
+  .google-badge .num span{ font-size:.8rem; color:var(--ink-soft); }
+
+  /* ---- Contact ---- */
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1.15fr;
+    gap:clamp(30px,5vw,64px); align-items:stretch;
+  }
+  .contact-info h2{ font-size:clamp(2rem,4vw,2.9rem); margin-bottom:14px; }
+  .contact-info h2 em{ font-style:italic; color:var(--gold-deep); }
+  .contact-info > p{ color:var(--ink-soft); margin-bottom:34px; max-width:420px; }
+  .info-list{ list-style:none; display:flex; flex-direction:column; gap:26px; margin-bottom:36px; }
+  .info-item{ display:flex; gap:18px; align-items:flex-start; }
+  .info-item .ic{
+    width:46px; height:46px; border-radius:50%; flex:none;
+    display:grid; place-items:center; color:var(--gold-deep);
+    background:var(--cream); border:1px solid var(--gold-soft);
+  }
+  .info-item .ic svg{ width:20px; height:20px; }
+  .info-item .lbl{ font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:3px; }
+  .info-item .val{ font-size:1.05rem; color:var(--ink); font-weight:400; }
+  .info-item .val a:hover{ color:var(--gold-deep); }
+  .contact-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+  .map-frame{
+    border-radius:8px; overflow:hidden; box-shadow:var(--shadow);
+    min-height:420px; border:1px solid var(--gold-soft);
+  }
+  .map-frame iframe{ width:100%; height:100%; min-height:420px; border:0; display:block; }
+
+  /* ---- Footer ---- */
+  footer{
+    background:var(--ink); color:var(--cream);
+    padding:64px 0 30px; text-align:center;
+  }
+  footer .flogo{ font-family:var(--serif); margin-bottom:6px; line-height:1; }
+  footer .flogo em{ font-style:italic; font-weight:600; font-size:2.2rem; color:var(--cream); }
+  footer .flogo span{ font-weight:500; font-size:.82rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-soft); margin-left:.34em; }
+  footer .tag{ letter-spacing:.3em; text-transform:uppercase; font-size:.72rem; color:var(--gold-soft); margin-bottom:28px; }
+  footer .fcontact{ font-size:.95rem; color:rgba(244,236,223,.75); line-height:2; margin-bottom:28px; }
+  footer .fcontact a:hover{ color:var(--gold-soft); }
+  footer .social{ display:flex; gap:16px; justify-content:center; margin-bottom:34px; }
+  footer .social a{
+    width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+    border:1px solid rgba(218,196,154,.35); color:var(--gold-soft); transition:.3s;
+  }
+  footer .social a:hover{ background:var(--gold); color:var(--ink); border-color:var(--gold); transform:translateY(-3px); }
+  footer .social svg{ width:20px; height:20px; }
+  footer .fdivider{ height:1px; background:rgba(218,196,154,.2); max-width:400px; margin:0 auto 24px; }
+  footer .copy{ font-size:.8rem; color:rgba(244,236,223,.5); }
+  footer .copy a{ color:var(--gold-soft); }
+
+  /* Floating WhatsApp */
+  .wa-float{
+    position:fixed; right:22px; bottom:22px; z-index:60;
+    width:60px; height:60px; border-radius:50%;
+    background:#25D366; color:#fff; display:grid; place-items:center;
+    box-shadow:0 12px 30px -8px rgba(37,211,102,.6);
+    transition:.3s; animation:pulse 2.6s infinite;
+  }
+  .wa-float:hover{ transform:scale(1.08); }
+  .wa-float svg{ width:32px; height:32px; }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(37,211,102,.5); }
+    70%{ box-shadow:0 0 0 16px rgba(37,211,102,0); }
+    100%{ box-shadow:0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(28px); transition:.8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---- Responsive ---- */
+  @media (max-width:900px){
+    .nav-links{
+      position:fixed; inset:0 0 0 auto; width:min(78vw,320px);
+      background:var(--ivory); flex-direction:column; justify-content:center;
+      gap:28px; transform:translateX(100%); transition:.4s ease;
+      box-shadow:-20px 0 60px -30px rgba(0,0,0,.4); padding:40px;
+    }
+    .nav-links.open{ transform:none; }
+    .nav-links .btn{ display:none; }
+    .menu-toggle{ display:block; }
+    .about-grid{ grid-template-columns:1fr; }
+    .about-photo{ max-width:440px; margin:0 auto; order:-1; }
+    .cards{ grid-template-columns:1fr; max-width:440px; margin:0 auto; }
+    .diff-grid{ grid-template-columns:repeat(2,1fr); }
+    .review-cards{ grid-template-columns:1fr; max-width:460px; margin:0 auto; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .hero{
+      min-height:92vh; display:flex; align-items:flex-end;
+      padding-top:110px; padding-bottom:54px;
+      background:var(--cream);
+    }
+    .hero .bgphoto{
+      display:block;
+      background-image:url('assets/ambiente-mobile.jpg'), url('assets/ambiente.png');
+      background-position:center; background-size:cover;
+    }
+    /* foto original (clara) + base creme reforcada sob o texto = leitura facil */
+    .hero .bg-overlay{
+      display:block;
+      background:linear-gradient(180deg,
+        rgba(251,247,240,0)   0%,
+        rgba(251,247,240,.15) 28%,
+        rgba(251,247,240,.55) 42%,
+        rgba(251,247,240,.85) 58%,
+        rgba(251,247,240,.97) 72%,
+        var(--ivory)          86%);
+    }
+    .hero-content{ max-width:none; text-align:center; }
+    .hero h1{ text-shadow:0 1px 14px rgba(251,247,240,.95), 0 1px 3px rgba(251,247,240,.95); }
+    .hero p.lead{ text-shadow:0 1px 10px rgba(251,247,240,.95); }
+    /* diagramação do texto no mobile (centralizado) */
+    .hero .eyebrow{ color:var(--ink); letter-spacing:.22em; font-size:.68rem; margin-bottom:14px; }
+    .hero h1{ font-size:2.6rem; line-height:1.12; letter-spacing:-.01em; margin-bottom:16px; }
+    .hero p.lead{ font-size:1.02rem; line-height:1.6; max-width:34ch; margin:0 auto 26px; }
+    .hero-cta{ gap:12px; margin-bottom:24px; justify-content:center; }
+    .hero .rating{ gap:11px; justify-content:center; }
+    .hero .rating .rtext{ font-size:.85rem; }
+  }
+  @media (max-width:520px){
+    .diff-grid{ grid-template-columns:1fr; max-width:320px; margin:0 auto; }
+    .hero-cta{ flex-direction:column; align-items:stretch; }
+    .hero-cta .btn{ width:100%; justify-content:center; }
+    .hero .eyebrow{ font-size:.64rem; letter-spacing:.2em; }
+    .hero h1{ font-size:2.3rem; }
+    .hero p.lead{ font-size:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#hero" class="nav-logo" aria-label="Lumi Concept">
+      <span class="wordmark"><em>Lumi</em><b>Concept</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+      <a href="https://wa.me/5516994387687?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Lumi%20Concept." target="_blank" rel="noopener" class="btn btn-gold">Agendar</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="bgphoto"></div>
+  <div class="bg-overlay"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow">Estética &amp; Beleza · Ribeirão Preto</span>
+      <h1>Revele a sua<br><em>melhor versão</em></h1>
+      <p class="lead">Um espaço dedicado à beleza, ao autocuidado e ao bem-estar — pensado para você se sentir especial em cada detalhe, com sofisticação e excelência.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/5516994387687?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Lumi%20Concept." target="_blank" rel="noopener" class="btn btn-gold">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15.1 3.6 13.6 3.6 12 3.6 7.4 7.4 3.7 12 3.7s8.4 3.7 8.4 8.3-3.8 8.3-8.4 8.3z"/></svg>
+          Agendar no WhatsApp
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Lumi+Concept+Est%C3%A9tica+e+Beleza+Ribeir%C3%A3o+Preto" target="_blank" rel="noopener" class="btn btn-ghost">Ver no Google</a>
+      </div>
+      <div class="rating">
+        <div class="stars" aria-label="5 estrelas">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg>
+        </div>
+        <span class="rtext"><strong>+5.000 avaliações</strong> no Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <div class="frame">
+        <img src="assets/logo.png" alt="Logo Lumi Concept" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--cream-deep),var(--blush))'" />
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Sobre a Lumi</span>
+      <h2>Beleza, autocuidado e <em>bem-estar</em></h2>
+      <p>A Lumi Concept é um espaço dedicado à beleza e ao autocuidado, pensado para valorizar a sua melhor versão em um ambiente acolhedor, moderno e cuidadosamente preparado para uma experiência única.</p>
+      <p>Cada detalhe foi criado para que você se sinta especial — do atendimento personalizado aos procedimentos realizados com técnicas atualizadas e produtos de confiança. Mais do que serviços de beleza, um lugar para se sentir bem, confiante e renovada.</p>
+      <a href="#servicos" class="btn btn-ghost">Conheça os serviços</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.5 3 1.5 5 0 7-1.5-2-1.5-4 0-7zM4 8c3 .5 4.5 1.8 5.5 4-2.5.3-4.3-.6-5.5-4zM20 8c-1.2 3.4-3 4.3-5.5 4 1-2.2 2.5-3.5 5.5-4zM6 15c2.8-.6 4.6.2 6 2.4-2.4.9-4.4.3-6-2.4zM18 15c-1.6 2.7-3.6 3.3-6 2.4 1.4-2.2 3.2-3 6-2.4z"/></svg></div>
+      <h2>Nossos <em>Serviços</em></h2>
+      <p>Uma seleção completa de cuidados para realçar a sua beleza natural e elevar a sua autoestima.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v9a4 4 0 008 0V3"/><path d="M8 7h8"/><path d="M12 16v5"/><path d="M9 21h6"/></svg></div>
+        <h3>Esmalteria</h3>
+        <p>Mãos e pés impecáveis, com acabamento perfeito, higiene rigorosa e aquele capricho que faz toda a diferença.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 15c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/></svg></div>
+        <h3>Estética Facial &amp; Corporal</h3>
+        <p>Procedimentos com técnicas atualizadas e produtos de confiança para renovar a pele e o bem-estar do corpo.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9-9C1.5 8 3.5 5 7 5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.5 0 5.5 3 4 7-2 4.5-9 9-9 9z"/></svg></div>
+        <h3>Beleza &amp; Autoestima</h3>
+        <p>Cuidados pensados para valorizar você por inteiro — para se sentir mais confiante, renovada e no seu melhor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section id="diferenciais">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.5 3 1.5 5 0 7-1.5-2-1.5-4 0-7zM4 8c3 .5 4.5 1.8 5.5 4-2.5.3-4.3-.6-5.5-4zM20 8c-1.2 3.4-3 4.3-5.5 4 1-2.2 2.5-3.5 5.5-4zM6 15c2.8-.6 4.6.2 6 2.4-2.4.9-4.4.3-6-2.4zM18 15c-1.6 2.7-3.6 3.3-6 2.4 1.4-2.2 3.2-3 6-2.4z"/></svg></div>
+      <h2>Por que a <em>Lumi Concept</em></h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9-9C1.5 8 3.5 5 7 5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.5 0 5.5 3 4 7-2 4.5-9 9-9 9z"/></svg></div>
+        <h4>Atendimento personalizado</h4>
+        <p>Cada cliente é única, e o cuidado começa na escuta.</p>
+      </div>
+      <div class="diff reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.3L12 14.9 7.2 17.6l.9-5.3L4.2 8.5l5.4-.8z"/></svg></div>
+        <h4>Técnicas atualizadas</h4>
+        <p>Procedimentos com o que há de mais moderno.</p>
+      </div>
+      <div class="diff reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div>
+        <h4>Produtos de confiança</h4>
+        <p>Marcas de qualidade e higiene rigorosa.</p>
+      </div>
+      <div class="diff reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h4>Ambiente acolhedor</h4>
+        <p>Espaço sofisticado, moderno e feito para relaxar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVALIAÇÕES ============ -->
+<section class="reviews" id="avaliacoes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.5 3 1.5 5 0 7-1.5-2-1.5-4 0-7zM4 8c3 .5 4.5 1.8 5.5 4-2.5.3-4.3-.6-5.5-4zM20 8c-1.2 3.4-3 4.3-5.5 4 1-2.2 2.5-3.5 5.5-4zM6 15c2.8-.6 4.6.2 6 2.4-2.4.9-4.4.3-6-2.4zM18 15c-1.6 2.7-3.6 3.3-6 2.4 1.4-2.2 3.2-3 6-2.4z"/></svg></div>
+      <h2>Quem vive a <em>Lumi</em></h2>
+      <p>Milhares de clientes já compartilharam a experiência. Veja alguns depoimentos.</p>
+    </div>
+    <div class="review-cards">
+      <div class="review reveal">
+        <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg></div>
+        <p class="quote">"Unhas ficaram ótimas, preço incrível!"</p>
+        <div class="who"><div class="avatar">A</div><div><div class="name">Ana Clara Lana Gonçalves</div><div class="src">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg></div>
+        <p class="quote">"Super indico! Profissionais qualificados e muito prestativos."</p>
+        <div class="who"><div class="avatar">C</div><div><div class="name">Camila Aleixo</div><div class="src">Avaliação no Google</div></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.5 5.7 20.6l1.6-6.9L2 9.1l7-.6z"/></svg></div>
+        <p class="quote">"Super atenciosa, cuidadosa e faz tudo com muito capricho."</p>
+        <div class="who"><div class="avatar">I</div><div><div class="name">Isadora</div><div class="src">Avaliação no Google</div></div></div>
+      </div>
+    </div>
+    <div class="reviews-cta reveal">
+      <a href="https://www.google.com/maps/search/?api=1&query=Lumi+Concept+Est%C3%A9tica+e+Beleza+Ribeir%C3%A3o+Preto" target="_blank" rel="noopener" class="google-badge">
+        <span class="g"><b>G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span>
+        <span class="num"><strong>+5.000 avaliações</strong><span>Toque para ler no Google →</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section id="contato">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <h2>Venha nos <em>visitar</em></h2>
+      <p>Estamos em uma região privilegiada de Ribeirão Preto, prontos para receber você. Agende seu horário e viva a experiência Lumi.</p>
+      <ul class="info-list">
+        <li class="info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><div class="lbl">Endereço</div><div class="val">R. Marcos Markarian, 803 — Sala 02<br>Nova Aliança, Ribeirão Preto — SP<br>CEP 14026-583</div></div>
+        </li>
+        <li class="info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div>
+          <div><div class="lbl">Telefone / WhatsApp</div><div class="val"><a href="https://wa.me/5516994387687" target="_blank" rel="noopener">(16) 99438-7687</a></div></div>
+        </li>
+        <li class="info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="lbl">Horário</div><div class="val">Atendimento com hora marcada<br><span style="color:var(--ink-soft);font-size:.92rem">Consulte a disponibilidade pelo WhatsApp</span></div></div>
+        </li>
+      </ul>
+      <div class="contact-cta">
+        <a href="https://wa.me/5516994387687?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Lumi%20Concept." target="_blank" rel="noopener" class="btn btn-gold">Agendar horário</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=R.+Marcos+Markarian,+803,+Nova+Alian%C3%A7a,+Ribeir%C3%A3o+Preto+-+SP,+14026-583" target="_blank" rel="noopener" class="btn btn-ghost">Como chegar</a>
+      </div>
+    </div>
+    <div class="map-frame reveal">
+      <iframe
+        title="Localização Lumi Concept"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=R.+Marcos+Markarian,+803,+Nova+Alian%C3%A7a,+Ribeir%C3%A3o+Preto+-+SP,+14026-583&output=embed">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="flogo"><em>Lumi</em><span>Concept</span></div>
+    <div class="tag">Estética &amp; Beleza</div>
+    <div class="fcontact">
+      R. Marcos Markarian, 803 — Sala 02 · Nova Aliança · Ribeirão Preto — SP<br>
+      <a href="https://wa.me/5516994387687" target="_blank" rel="noopener">(16) 99438-7687</a>
+    </div>
+    <div class="social">
+      <a href="https://wa.me/5516994387687" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.5 12.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Lumi+Concept+Ribeir%C3%A3o+Preto" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    </div>
+    <div class="fdivider"></div>
+    <div class="copy">© <span id="year"></span> Lumi Concept · Estética &amp; Beleza · Ribeirão Preto — SP · Desenvolvido por <a href="https://zunno.digital" target="_blank" rel="noopener">Zunno</a></div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/5516994387687?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Lumi%20Concept." target="_blank" rel="noopener" class="wa-float" aria-label="Fale no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.5 12.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+  // Header shadow on scroll
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:.14 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
